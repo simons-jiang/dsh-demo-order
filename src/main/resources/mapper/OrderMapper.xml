@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.demo.mapper.OrderMapper">
+
+    <sql id="OrderColumns">
+        id, order_no, customer_id, status, amount, remark, created_at, updated_at
+    </sql>
+
+    <sql id="PageWhere">
+        <where>
+            <if test="status != null">
+                AND status = #{status}
+            </if>
+            <if test="customerId != null">
+                AND customer_id = #{customerId}
+            </if>
+            <if test="keyword != null and keyword != ''">
+                AND order_no LIKE CONCAT('%', #{keyword}, '%')
+            </if>
+        </where>
+    </sql>
+
+    <select id="selectPage" resultType="com.example.demo.entity.OrderEntity">
+        SELECT
+        <include refid="OrderColumns"/>
+        FROM demo_order
+        <include refid="PageWhere"/>
+        ORDER BY id DESC
+        LIMIT #{offset}, #{size}
+    </select>
+
+    <select id="countPage" resultType="int">
+        SELECT COUNT(1) FROM demo_order
+        <include refid="PageWhere"/>
+    </select>
+
+    <select id="selectById" resultType="com.example.demo.entity.OrderEntity">
+        SELECT
+        <include refid="OrderColumns"/>
+        FROM demo_order
+        WHERE id = #{id}
+    </select>
+
+    <select id="selectByStatus" resultType="com.example.demo.entity.OrderEntity">
+        SELECT
+        <include refid="OrderColumns"/>
+        FROM demo_order
+        WHERE status = #{status}
+        ORDER BY id DESC
+    </select>
+
+    <select id="countByStatus" resultType="int">
+        SELECT COUNT(1) FROM demo_order WHERE status = #{status}
+    </select>
+
+    <update id="updateStatus">
+        UPDATE demo_order
+        SET status = #{status}, updated_at = NOW()
+        WHERE id = #{id}
+    </update>
+
+</mapper>
