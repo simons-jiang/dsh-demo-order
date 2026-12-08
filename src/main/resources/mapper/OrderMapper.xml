@@ -53,6 +53,14 @@
         SELECT COUNT(1) FROM demo_order WHERE status = #{status}
     </select>
 
+    <select id="selectByCustomer" resultType="com.example.demo.entity.OrderEntity">
+        SELECT
+        <include refid="OrderColumns"/>
+        FROM demo_order
+        WHERE customer_id = #{customerId}
+        ORDER BY id DESC
+    </select>
+
     <update id="updateStatus">
         UPDATE demo_order
         SET status = #{status}, updated_at = NOW()

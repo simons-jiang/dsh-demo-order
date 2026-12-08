@@ -45,6 +45,11 @@ public interface OrderMapper {
     int countByStatus(@Param("status") Integer status);
 
     /**
+     * 按客户查订单。
+     */
+    List<OrderEntity> selectByCustomer(@Param("customerId") Long customerId);
+
+    /**
      * 改状态。
      */
     int updateStatus(@Param("id") Long id, @Param("status") Integer status);
