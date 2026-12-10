@@ -13,7 +13,7 @@
 
     <groupId>com.example</groupId>
     <artifactId>dsh-demo-order</artifactId>
-    <version>1.0.0</version>
+    <version>1.1.0</version>
     <name>dsh-demo-order</name>
     <description>演示用订单服务：给 DSH 插件截图</description>
 
