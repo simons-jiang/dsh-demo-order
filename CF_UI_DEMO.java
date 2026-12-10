@@ -1,9 +1,9 @@
 public class MergeDemo {
-    private static final String MODE = "base";
-    private int count = 1;
+    private static final String MODE = "local";
+    private int count = 2;
 
     public void run() {
-        System.out.println("base");
-        count++;
+        String note = "local";
+        count--;
     }
 }
